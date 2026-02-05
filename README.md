@@ -17,6 +17,8 @@ This project provides a modular, reusable Terraform configuration for automating
 - **Idempotent Operations**: Safe to run multiple times
 - **Property-Based Testing**: Comprehensive test coverage
 - **Security Best Practices**: Credential management and access control
+- **Docker Development Environment**: Consistent tooling across team members
+- **Comprehensive Documentation**: Detailed guides and examples
 
 ## Prerequisites
 
@@ -48,31 +50,50 @@ git clone <repository-url>
 cd proxmox-terraform
 ```
 
-### 2. Configure Variables
+### 2. Set Up Development Environment
+
+#### Option A: Using Docker (Recommended)
+```bash
+# Copy environment template
+cp .env.example .env
+
+# Edit with your Proxmox credentials
+nano .env
+
+# Start development container
+docker-compose up -d
+
+# Enter container
+docker-compose exec terraform-dev sh
+
+# Inside container, navigate to project
+cd /workspace/proxmox-terraform
+terraform init
+```
+
+#### Option B: Local Installation
 ```bash
 # Copy example variables file
 cp terraform.tfvars.example terraform.tfvars
 
 # Edit with your Proxmox details
 nano terraform.tfvars
-```
 
-### 3. Initialize Terraform
-```bash
+# Initialize Terraform
 terraform init
 ```
 
-### 4. Validate Configuration
+### 3. Validate Configuration
 ```bash
 terraform validate
 ```
 
-### 5. Preview Changes
+### 4. Preview Changes
 ```bash
 terraform plan
 ```
 
-### 6. Apply Configuration
+### 5. Apply Configuration
 ```bash
 terraform apply
 ```
@@ -251,6 +272,20 @@ terraform state show proxmox_lxc.container["web-server"]
 
 ## Development Workflow
 
+### Using Docker Container (Recommended)
+
+1. **Start Container**: `docker-compose up -d`
+2. **Enter Container**: `docker-compose exec terraform-dev sh`
+3. **Navigate to Project**: `cd /workspace/proxmox-terraform`
+4. **Initialize**: `terraform init`
+5. **Make Changes**: Edit files on host or in container
+6. **Test**: `terraform validate && terraform plan`
+7. **Apply**: `terraform apply`
+
+See [dev-container-guide.md](dev-container-guide.md) for detailed Docker usage.
+
+### Local Development
+
 1. **Plan**: Review requirements and design in `.kiro/specs/`
 2. **Implement**: Follow tasks in `tasks.md`
 3. **Test**: Run unit and property-based tests
@@ -312,9 +347,27 @@ See `docs/PROJECT_PLAN.md` for detailed troubleshooting.
 
 **Current Phase**: Phase 1 - Foundation & Setup  
 **Status**: Planning Complete, Implementation Ready  
-**Version**: 0.1.0 (Pre-release)
+**Version**: 0.1.1
 
-See `docs/PROJECT_PLAN.md` for detailed roadmap.
+See `docs/PROJECT_PLAN.md` for detailed roadmap and [CHANGELOG.md](CHANGELOG.md) for version history.
+
+## Versioning
+
+This project follows [Semantic Versioning](https://semver.org/) (SemVer):
+
+```
+MAJOR.MINOR.PATCH
+
+Example: 0.1.0
+```
+
+- **MAJOR** version: Incompatible API changes
+- **MINOR** version: Backwards-compatible functionality additions  
+- **PATCH** version: Backwards-compatible bug fixes
+
+**Pre-1.0.0 Notice**: Versions 0.x.x are considered pre-release. Breaking changes may occur between minor versions as the API stabilizes.
+
+See [CHANGELOG.md](CHANGELOG.md) for detailed version history.
 
 ## Resources
 
@@ -322,8 +375,10 @@ See `docs/PROJECT_PLAN.md` for detailed roadmap.
 - [Proxmox Provider](https://registry.terraform.io/providers/Telmate/proxmox/latest/docs)
 - [Proxmox API](https://pve.proxmox.com/pve-docs/api-viewer/)
 - [Project Plan](docs/PROJECT_PLAN.md)
-- [Requirements](. kiro/specs/proxmox-terraform-deployment/requirements.md)
-- [Design](. kiro/specs/proxmox-terraform-deployment/design.md)
+- [Changelog](CHANGELOG.md)
+- [Requirements](.kiro/specs/proxmox-terraform-deployment/requirements.md)
+- [Design](.kiro/specs/proxmox-terraform-deployment/design.md)
+- [Semantic Versioning](https://semver.org/)
 
 ## License
 

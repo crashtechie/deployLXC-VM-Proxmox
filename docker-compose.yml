@@ -1,8 +1,6 @@
-version: '3.8'
-
 services:
   terraform-dev:
-    image: hashicorp/terraform:1.5
+    image: hashicorp/terraform:latest
     container_name: proxmox-terraform-dev
     working_dir: /workspace/proxmox-terraform
     volumes:
@@ -23,7 +21,8 @@ services:
       - TF_VAR_proxmox_tls_insecure=${TF_VAR_proxmox_tls_insecure:-true}
     stdin_open: true
     tty: true
-    command: sh
+    entrypoint: ["/bin/sh"]
+    command: ["-c", "while true; do sleep 30; done"]
     networks:
       - terraform-net
 
