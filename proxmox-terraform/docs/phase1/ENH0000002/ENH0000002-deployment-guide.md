@@ -22,9 +22,9 @@ This deployment guide provides step-by-step instructions for implementing ENH000
 ## Prerequisites
 
 ### Required Tools
-- [ ] Text editor (nano, vim, VS Code, etc.)
-- [ ] Terminal/command line access
-- [ ] Git (for version control)
+- [x] Text editor (nano, vim, VS Code, etc.)
+- [x] Terminal/command line access
+- [x] Git (for version control)
 
 ### Required Knowledge
 - Basic understanding of Terraform
@@ -32,15 +32,15 @@ This deployment guide provides step-by-step instructions for implementing ENH000
 - Understanding of semantic versioning
 
 ### Environment Requirements
-- [ ] Project directory structure created (ENH0000001 completed)
-- [ ] Working directory: `proxmox-terraform/`
-- [ ] Write access to project root
+- [x] Project directory structure created (ENH0000001 completed)
+- [x] Working directory: `proxmox-terraform/`
+- [x] Write access to project root
 
 ### Pre-Deployment Checklist
-- [ ] Terraform installed on workstation
-- [ ] Project directory exists
-- [ ] Git repository initialized (optional but recommended)
-- [ ] Backup of current configuration (if updating existing project)
+- [x] Terraform installed on workstation
+- [x] Project directory exists
+- [x] Git repository initialized (optional but recommended)
+- [x] Backup of current configuration (if updating existing project)
 
 ---
 
@@ -299,17 +299,177 @@ git push origin main
 
 ---
 
+### Step 9: Update Changelog and Version
+
+**Objective:** Document changes and update project version following semantic versioning
+
+**Commands:**
+```bash
+# Open CHANGELOG.md
+nano CHANGELOG.md
+# OR
+code CHANGELOG.md
+```
+
+**Changelog Entry Format:**
+
+Add a new entry at the top of the CHANGELOG.md file following this structure:
+
+```markdown
+## [0.1.0] - YYYY-MM-DD
+
+### Added
+- Terraform version constraints (>= 1.5.0)
+- Proxmox provider version pinning (~> 2.9.0)
+- Provider dependency lock file (.terraform.lock.hcl)
+
+### Changed
+- N/A
+
+### Fixed
+- N/A
+
+### Security
+- N/A
+```
+
+**Semantic Versioning Guidelines:**
+
+The project follows [Semantic Versioning 2.0.0](https://semver.org/) (MAJOR.MINOR.PATCH):
+
+1. **MAJOR version (X.0.0)** - Incompatible API changes
+   - Breaking changes to module interfaces
+   - Removal of deprecated features
+   - Major infrastructure redesigns
+   - Example: 1.0.0 → 2.0.0
+
+2. **MINOR version (0.X.0)** - Backward-compatible functionality
+   - New features or modules added
+   - New optional variables
+   - Enhanced functionality
+   - Example: 0.1.0 → 0.2.0
+
+3. **PATCH version (0.0.X)** - Backward-compatible bug fixes
+   - Bug fixes
+   - Documentation updates
+   - Security patches
+   - Example: 0.1.0 → 0.1.1
+
+**Version Decision for ENH0000002:**
+
+Since this is a foundational setup adding new functionality (version constraints), this should be a **MINOR** version increment:
+- If starting from scratch: `0.1.0` (initial development release)
+- If updating existing project: Increment MINOR version (e.g., `0.1.0` → `0.2.0`)
+
+**Pre-1.0.0 Development:**
+- During initial development (0.x.x), the API is not considered stable
+- Breaking changes may occur in MINOR versions
+- Once stable and production-ready, release 1.0.0
+
+**Changelog Best Practices:**
+
+1. **Keep a Changelog Format:**
+   - Use standardized sections: Added, Changed, Deprecated, Removed, Fixed, Security
+   - Include date in ISO format (YYYY-MM-DD)
+   - Link to enhancement documents when applicable
+
+2. **Write for Humans:**
+   - Use clear, concise language
+   - Explain what changed and why it matters
+   - Include migration notes for breaking changes
+
+3. **Group Related Changes:**
+   - Group by enhancement number when applicable
+   - Keep related changes together
+
+**Example Complete Changelog Entry:**
+
+```markdown
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-02-04
+
+### Added
+- Terraform version constraints requiring >= 1.5.0 (ENH0000002)
+- Proxmox provider version pinning to ~> 2.9.0 (ENH0000002)
+- Provider dependency lock file for consistent installations (ENH0000002)
+- Project directory structure (ENH0000001)
+- Initial documentation framework
+
+### Changed
+- N/A
+
+### Deprecated
+- N/A
+
+### Removed
+- N/A
+
+### Fixed
+- N/A
+
+### Security
+- N/A
+
+## [0.0.1] - 2026-02-01
+
+### Added
+- Initial project setup
+- Basic documentation structure
+```
+
+**Validation:**
+- Changelog entry is at the top of the file
+- Version number follows semantic versioning
+- Date is in ISO format (YYYY-MM-DD)
+- Changes are categorized correctly
+- Enhancement numbers are referenced
+
+**Commit Changelog:**
+```bash
+# Add changelog to git
+git add CHANGELOG.md
+
+# Commit with version tag
+git commit -m "docs: update changelog for v0.1.0"
+
+# Create version tag (optional but recommended)
+git tag -a v0.1.0 -m "Release version 0.1.0 - Terraform version constraints"
+
+# Push changes and tags
+git push origin main
+git push origin v0.1.0
+```
+
+**Version Tagging Best Practices:**
+- Always prefix tags with 'v' (e.g., v0.1.0)
+- Use annotated tags (`-a`) for releases
+- Include meaningful tag messages
+- Push tags separately to ensure they're shared
+
+---
+
 ## Post-Deployment Verification
 
 ### Verification Checklist
-- [ ] versions.tf file exists in project root
-- [ ] File contains correct Terraform version constraint (>= 1.5.0)
-- [ ] File contains correct provider configuration
-- [ ] `terraform init` completes successfully
-- [ ] Provider version is 2.9.x
-- [ ] .terraform.lock.hcl file is created
-- [ ] Files are committed to version control
-- [ ] Documentation is updated
+- [x] versions.tf file exists in project root
+- [x] File contains correct Terraform version constraint (>= 1.5.0)
+- [x] File contains correct provider configuration
+- [x] `terraform init` completes successfully
+- [x] Provider version is 2.9.x
+- [x] .terraform.lock.hcl file is created
+- [x] Files are committed to version control
+- [x] CHANGELOG.md is updated with version entry
+- [x] Semantic version is incremented appropriately
+- [x] Version tag is created (optional)
+- [x] Documentation is updated
 
 ### Testing Commands
 ```bash
@@ -421,6 +581,17 @@ terraform init -upgrade
 
 After successful deployment, update these documents:
 
+### CHANGELOG.md
+Add version entry following semantic versioning:
+```markdown
+## [0.1.0] - YYYY-MM-DD
+
+### Added
+- Terraform version constraints (>= 1.5.0)
+- Proxmox provider version pinning (~> 2.9.0)
+- Provider dependency lock file
+```
+
 ### README.md
 Add to Prerequisites section:
 ```markdown
@@ -429,6 +600,9 @@ Add to Prerequisites section:
 ```
 
 ### Project Documentation
+- [ ] Update CHANGELOG.md with version entry
+- [ ] Increment semantic version appropriately
+- [ ] Create version tag in git
 - [ ] Update README.md with version requirements
 - [ ] Mark ENH0000002 as "Completed" in tracking
 - [ ] Update deployment log with completion date
@@ -452,7 +626,8 @@ After completing ENH0000002:
 - [Terraform Version Constraints Documentation](https://www.terraform.io/docs/language/expressions/version-constraints.html)
 - [Telmate Proxmox Provider Registry](https://registry.terraform.io/providers/Telmate/proxmox/latest)
 - [Terraform CLI Documentation](https://www.terraform.io/docs/cli/index.html)
-- [Semantic Versioning](https://semver.org/)
+- [Semantic Versioning 2.0.0](https://semver.org/)
+- [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ---
 

@@ -346,8 +346,8 @@ See `docs/PROJECT_PLAN.md` for detailed troubleshooting.
 ## Project Status
 
 **Current Phase**: Phase 1 - Foundation & Setup  
-**Status**: Planning Complete, Implementation Ready  
-**Version**: 0.1.1
+**Status**: In Progress - Version Constraints Implemented  
+**Version**: 0.2.0
 
 See `docs/PROJECT_PLAN.md` for detailed roadmap and [CHANGELOG.md](CHANGELOG.md) for version history.
 

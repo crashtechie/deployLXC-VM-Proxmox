@@ -15,6 +15,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Integration tests
 - Example configurations
 
+## [0.2.0] - 2026-02-04
+
+### Added
+- Terraform version constraints requiring >= 1.5.0 (ENH0000002)
+- Proxmox provider version pinning to ~> 2.9.0 (ENH0000002)
+- Provider dependency lock file (.terraform.lock.hcl) for consistent installations (ENH0000002)
+- ENH0000002 post-deployment report with comprehensive deployment metrics
+- Version tag v0.2.0 for release tracking
+
+### Changed
+- Updated README.md Prerequisites section with Terraform and provider version requirements
+- Enhanced documentation with semantic versioning guidelines
+
+### Documentation
+- Post-deployment report for ENH0000002
+- Updated deployment guide with changelog and versioning section
+- Version requirements clearly documented in README
+
 ## [0.1.1] - 2026-02-04
 
 ### Fixed
@@ -125,6 +143,7 @@ This project uses [Semantic Versioning](https://semver.org/):
 
 ---
 
-[Unreleased]: https://github.com/yourusername/proxmox-terraform/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/yourusername/proxmox-terraform/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/yourusername/proxmox-terraform/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/yourusername/proxmox-terraform/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/yourusername/proxmox-terraform/releases/tag/v0.1.0
