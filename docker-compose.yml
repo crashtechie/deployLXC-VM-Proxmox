@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  terraform-dev:
+    image: hashicorp/terraform:1.5
+    container_name: proxmox-terraform-dev
+    working_dir: /workspace/proxmox-terraform
+    volumes:
+      # Mount the entire project directory
+      - ./proxmox-terraform:/workspace/proxmox-terraform
+      # Persist Terraform plugins and cache
+      - terraform-plugins:/root/.terraform.d
+      # Persist shell history
+      - terraform-history:/root
+    environment:
+      # Terraform environment variables
+      - TF_LOG=${TF_LOG:-}
+      - TF_LOG_PATH=${TF_LOG_PATH:-}
+      # Proxmox credentials (loaded from .env file)
+      - TF_VAR_proxmox_api_url=${TF_VAR_proxmox_api_url:-}
+      - TF_VAR_proxmox_api_token_id=${TF_VAR_proxmox_api_token_id:-}
+      - TF_VAR_proxmox_api_token_secret=${TF_VAR_proxmox_api_token_secret:-}
+      - TF_VAR_proxmox_tls_insecure=${TF_VAR_proxmox_tls_insecure:-true}
+    stdin_open: true
+    tty: true
+    command: sh
+    networks:
+      - terraform-net
+
+volumes:
+  terraform-plugins:
+    driver: local
+  terraform-history:
+    driver: local
+
+networks:
+  terraform-net:
+    driver: bridge

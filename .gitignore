@@ -1,0 +1,161 @@
+# Docker Environment Files
+.env
+docker-compose.override.yml
+
+# Terraform State Files
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Terraform Variable Files with Secrets
+terraform.tfvars
+*.auto.tfvars
+secrets.tfvars
+*.secret.tfvars
+
+# Terraform Directories
+.terraform/
+.terraform.lock.hcl
+
+# Crash Log Files
+crash.log
+crash.*.log
+
+# Provider Plugin Cache
+.terraform.d/
+
+# Terraform Plan Files
+*.tfplan
+*.tfplan.*
+
+# Terraform Log Files
+terraform-plugin-proxmox.log
+*.log
+terraform-debug.log
+
+# Environment Variable Files
+.envrc
+
+# Kiro AI Assistant
+.kiro/
+.kiro-context/
+kiro.log
+.kiro.log
+
+# IDE and Editor Files
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# JetBrains IDEs (IntelliJ, PyCharm, WebStorm, etc.)
+.idea/
+*.iml
+*.iws
+*.ipr
+.idea_modules/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+*.tmlanguage.cache
+*.tmPreferences.cache
+*.stTheme.cache
+
+# Vim
+*.swp
+*.swo
+*.swn
+*~
+.*.sw?
+Session.vim
+.netrwhist
+
+# Emacs
+*~
+\#*\#
+.\#*
+.emacs.desktop
+.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+
+# Nano
+*.save
+*.swp
+
+# Atom
+.atom/
+
+# Eclipse
+.project
+.classpath
+.settings/
+.metadata/
+
+# NetBeans
+nbproject/
+nbbuild/
+dist/
+nbdist/
+
+# TextMate
+*.tmproj
+*.tmproject
+tmtags
+
+# Xcode
+*.xcodeproj
+*.xcworkspace
+
+# OS-Specific Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Backup Files
+*.bak
+*.backup
+*.orig
+
+# Temporary Files
+*.tmp
+.temp/
+tmp/
+
+# OS-Specific Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+desktop.ini
+
+# Python Virtual Environments (if using Python for testing)
+venv/
+env/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Node Modules (if using JavaScript/TypeScript for testing)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Keep Example Files
+!terraform.tfvars.example
+!*.example
+!.env.example
+
+# kiro
+.kiro

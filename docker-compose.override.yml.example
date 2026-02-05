@@ -1,0 +1,25 @@
+# Docker Compose Override Example
+# Copy this to docker-compose.override.yml for local customizations
+# This file is gitignored and won't be committed
+
+version: '3.8'
+
+services:
+  terraform-dev:
+    # Uncomment to use custom Dockerfile
+    # build:
+    #   context: .
+    #   dockerfile: Dockerfile
+    
+    # Uncomment to add additional volumes
+    # volumes:
+    #   - ~/.ssh:/root/.ssh:ro  # Mount SSH keys for git
+    #   - ~/.gitconfig:/root/.gitconfig:ro  # Mount git config
+    
+    # Uncomment to expose ports (if needed)
+    # ports:
+    #   - "8080:8080"
+    
+    # Uncomment to add additional environment variables
+    # environment:
+    #   - CUSTOM_VAR=value
